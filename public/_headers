@@ -1,0 +1,22 @@
+# Cloudflare Pages security headers for RalphGuard-MCP (strict #-only comments)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+
+/health
+  Cache-Control: no-store
+  Content-Type: application/json; charset=utf-8
+
+/mcp
+  Cache-Control: no-store
+  Content-Type: application/json; charset=utf-8
+
+/*.pdf
+  Content-Type: application/pdf
+  Content-Disposition: inline; filename="RalphGuard_MCP_Alephium_25k_Proposal.pdf"
+  Cache-Control: public, max-age=3600

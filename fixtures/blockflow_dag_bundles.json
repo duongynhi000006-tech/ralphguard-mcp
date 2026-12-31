@@ -1,0 +1,38 @@
+{
+  "synthetic_calibration_fixture": true,
+  "not_live_alephium_mainnet_tx": true,
+  "healthy": {
+    "name": "blockflow_4x4_healthy_chain_0_0_case",
+    "from_group": 0,
+    "to_group": 0,
+    "chain_index": 0,
+    "block_hash": "bb00000000000000000000000000000000000000000000000000000000000101",
+    "height": 101,
+    "timestamp_ms": 1735700100000,
+    "dependencies": [
+      { "hash": "aa00", "from_group": 0, "to_group": 0, "height": 100, "timestamp_ms": 1735700084000 },
+      { "hash": "aa01", "from_group": 0, "to_group": 1, "height": 100, "timestamp_ms": 1735700082000 },
+      { "hash": "aa02", "from_group": 0, "to_group": 2, "height": 99, "timestamp_ms": 1735700080000 },
+      { "hash": "aa03", "from_group": 0, "to_group": 3, "height": 100, "timestamp_ms": 1735700081000 },
+      { "hash": "aa10", "from_group": 1, "to_group": 1, "height": 100, "timestamp_ms": 1735700083000 },
+      { "hash": "aa20", "from_group": 2, "to_group": 2, "height": 99, "timestamp_ms": 1735700079000 },
+      { "hash": "aa30", "from_group": 3, "to_group": 3, "height": 100, "timestamp_ms": 1735700085000 }
+    ],
+    "shard_heights": [101, 100, 99, 100, 100, 100, 99, 100, 99, 100, 99, 100, 100, 100, 99, 100]
+  },
+  "broken": {
+    "name": "blockflow_4x4_broken_all6_defects_case",
+    "from_group": 1,
+    "to_group": 2,
+    "chain_index": 99,
+    "block_hash": "self_cycle_hash",
+    "height": 50,
+    "timestamp_ms": 1735700000000,
+    "dependencies": [
+      { "hash": "self_cycle_hash", "from_group": 1, "to_group": 2, "height": 55, "timestamp_ms": 1735700099000 },
+      { "hash": "dup_h", "from_group": 0, "to_group": 0, "height": 50, "timestamp_ms": 1735700050000 },
+      { "hash": "dup_h", "from_group": 2, "to_group": 2, "height": 50, "timestamp_ms": 1735700050000 }
+    ],
+    "shard_heights": [100, 100, 100, 100, 50, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+  }
+}

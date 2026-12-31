@@ -1,0 +1,62 @@
+{
+  "synthetic_calibration_fixture": true,
+  "not_live_alephium_mainnet_tx": true,
+  "compliant": {
+    "name": "sutxo_aps_compliant_intra_group_case",
+    "caller_address": "181PUU255m2oC1tfaEhYbXDUMmBrd4X6wkQ1Sgc5nHAjQ",
+    "contract_address": "25LJngxvjDP4JnYoXFaGv8oEUpmYMXBgxFeeVvf4tDg6b",
+    "gas_amount": "25000",
+    "gas_price_atto": "100000000000",
+    "expected_merkle_root": "8fcc542baf59a25262976c9d096d928d35293ae90afb675b95321f7c1a69d241",
+    "inputs": [
+      {
+        "address": "181PUU255m2oC1tfaEhYbXDUMmBrd4X6wkQ1Sgc5nHAjQ",
+        "alph_atto": "2000000000000000000",
+        "tokens": { "tok_alph_usdc": "5000000" }
+      }
+    ],
+    "outputs": [
+      {
+        "address": "25LJngxvjDP4JnYoXFaGv8oEUpmYMXBgxFeeVvf4tDg6b",
+        "is_contract": true,
+        "alph_atto": "200000000000000000",
+        "tokens": { "tok_alph_usdc": "3000000" }
+      },
+      {
+        "address": "181PUU255m2oC1tfaEhYbXDUMmBrd4X6wkQ1Sgc5nHAjQ",
+        "is_contract": false,
+        "alph_atto": "1797500000000000000",
+        "tokens": { "tok_alph_usdc": "2000000" }
+      }
+    ],
+    "aps_approvals": [
+      { "token_id": "tok_alph_usdc", "max_amount": "3000000", "unbounded": false }
+    ]
+  },
+  "broken": {
+    "name": "sutxo_aps_broken_all7_defects_case",
+    "caller_address": "181PUU255m2oC1tfaEhYbXDUMmBrd4X6wkQ1Sgc5nHAjQ",
+    "contract_address": "uogFkFL5fLGampDogkxCirnPdYeCzPia3wJ4MWd9Jy6U",
+    "gas_amount": "5000",
+    "gas_price_atto": "1000",
+    "expected_merkle_root": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "inputs": [
+      {
+        "address": "181PUU255m2oC1tfaEhYbXDUMmBrd4X6wkQ1Sgc5nHAjQ",
+        "alph_atto": "1000000000000000000",
+        "tokens": { "tok_alph_usdc": "5000000" }
+      }
+    ],
+    "outputs": [
+      {
+        "address": "uogFkFL5fLGampDogkxCirnPdYeCzPia3wJ4MWd9Jy6U",
+        "is_contract": true,
+        "alph_atto": "10000000000000000",
+        "tokens": { "tok_alph_usdc": "9000000" }
+      }
+    ],
+    "aps_approvals": [
+      { "token_id": "tok_alph_usdc", "max_amount": "0", "unbounded": true }
+    ]
+  }
+}

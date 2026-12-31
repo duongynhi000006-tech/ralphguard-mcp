@@ -1,0 +1,27 @@
+// Synthetic calibration fixture illustrating hardened zero-finding Ralph contract
+// synthetic_calibration_fixture: true | not_live_alephium_mainnet_tx: true
+
+@std(id = #00010203)
+Contract HardenedVault(mut owner: Address, mut feeBps: U256, unlockTime: U256, tokenId: ByteVec, subTemplate: ByteVec) {
+  mapping[U256, Bool] usedNonces
+  event OwnerUpdated(oldOwner: Address, newOwner: Address)
+
+  @using(preapprovedAssets = true, assetsInContract = true, updateFields = true)
+  pub fn hardenedOps(caller: Address, amount: U256, minAmountOut: U256, nonce: U256, sig: ByteVec, msg: ByteVec, pubKey: ByteVec, path: ByteVec) -> () {
+    checkCaller!(callerAddress!() == owner, 100u)
+    assert!(groupOfAddress!(caller) == groupOfAddress!(selfAddress!()), 101u)
+    assert!(minAmountOut > 0u, 102u)
+    assert!(!usedNonces.contains!(nonce), 103u)
+    usedNonces.insert!(caller, nonce, true)
+    let fee = (amount * feeBps) / 10000u
+    verifyAbsoluteLocktime!(unlockTime)
+    verifySecP256K1!(msg, pubKey, sig)
+    assert!(!contractExists!(subContractId!(path)), 104u)
+    let _sub = copyCreateSubContract!(path, subTemplate, #, #)
+    approveToken!(caller, tokenId, amount)
+    let avail = alphRemaining!(selfAddress!()) - minimalContractDeposit!()
+    assert!(avail >= fee, 105u)
+    transferTokenFromSelf!(caller, ALPH, fee)
+    emit OwnerUpdated(owner, caller)
+  }
+}

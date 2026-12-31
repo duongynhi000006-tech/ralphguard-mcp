@@ -1,0 +1,23 @@
+// Synthetic calibration fixture illustrating all 16 Ralph security rules (RALPH-01..16)
+// synthetic_calibration_fixture: true | not_live_alephium_mainnet_tx: true
+
+Contract VulnerableVault(mut owner: Address, mut feeBps: U256, tokenId: ByteVec, subTemplate: ByteVec) {
+  @using(preapprovedAssets = true, assetsInContract = true, checkExternalCaller = false, updateFields = true)
+  pub fn unsafeVaultOps(caller: Address, amount: U256, sig: ByteVec, msg: ByteVec, pubKey: ByteVec, path: ByteVec) -> () {
+    let targetGroup = 2u
+    let fee = (amount / 10000u) * feeBps
+    verifyAbsoluteLocktime!(0u)
+    verifySecP256K1!(msg, pubKey, sig)
+    let _sub = copyCreateSubContract!(path, subTemplate, #, #)
+    let minAmountOut = 0u
+    let _out = swapExactIn(amount, 0u)
+    approveToken!(caller, tokenId, u256Max!())
+    let lucky = blockTimeStamp!() % 100u
+    while (true) {
+      owner = caller
+      feeBps = lucky
+    }
+    transferTokenFromSelf!(caller, ALPH, alphRemaining!(selfAddress!()))
+    destroySelf!(caller)
+  }
+}

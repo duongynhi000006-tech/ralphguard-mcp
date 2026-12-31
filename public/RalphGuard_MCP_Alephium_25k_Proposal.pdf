@@ -1,0 +1,117 @@
+%PDF-1.4
+%RalphGuard-MCP-Pure-ASCII
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 7044 >>
+stream
+0.07 0.10 0.18 rg
+0 696 612 96 re f
+0.96 0.36 0.22 rg
+0 692 612 4 re f
+1 1 1 rg
+BT /F2 17 Tf 44 754 Td (RalphGuard-MCP v1.0.0) Tj ET
+1.00 0.78 0.66 rg
+BT /F2 9.5 Tf 44 737 Td (Offline Alephium BlockFlow DAG, sUTXO APS & Ralph Smart-Contract Security Verifier) Tj ET
+0.90 0.92 0.96 rg
+BT /F1 8.2 Tf 44 720 Td (Proposal for Alephium Foundation Grants -- Infrastructure & Core Tooling  |  $25,000 USD / 4 Months \($12,000 Phase-1 Opt\)) Tj ET
+BT /F1 8.0 Tf 44 707 Td (Applicant: Nguyen Quang Huy \(Vietnam, Independent\)  |  MIT License  |  github.com/duongynhi000006-tech/ralphguard-mcp) Tj ET
+0.98 0.95 0.94 rg
+44 658 524 24 re f
+0.92 0.76 0.70 RG 0.6 w
+44 658 524 24 re S
+0.32 0.12 0.08 rg
+BT /F2 8.1 Tf 53 667 Td (Live Prototype: https://ralphguard-mcp.pages.dev \(/health, /mcp\)  |  29 Rules \(RALPH-01..16, APS-01..07, DAG-01..06\)  |  0 Deps) Tj ET
+0.76 0.24 0.12 rg
+BT /F2 10.2 Tf 44 638 Td (1. Problem Statement & Alignment with Alephium Infrastructure) Tj ET
+0.88 0.82 0.80 RG 0.6 w
+44 634 m 568 634 l S
+0.12 0.15 0.20 rg
+BT /F1 8.6 Tf 44 622 Td (Alephium's stateful UTXO \(sUTXO\) Asset Permission System \(APS\), BlockFlow 4x4 sharded DAG, Danube) Tj ET
+BT /F1 8.6 Tf 44 610.8 Td (groupless addresses, and Ralph smart-contract language provide strong protocol-level safety, yet) Tj ET
+BT /F1 8.6 Tf 44 599.5999999999999 Td (generic smart-contract linters cannot understand them. As DeFi teams and AI-assisted builders ship) Tj ET
+BT /F1 8.6 Tf 44 588.3999999999999 Td (Ralph code rapidly, silent bugs in @using\(preapprovedAssets, assetsInContract, checkExternalCaller\),) Tj ET
+BT /F1 8.6 Tf 44 577.1999999999998 Td (unguarded destroySelf!/migrate!, 0.1 ALPH contract deposits, or malformed sUTXO transaction bundles) Tj ET
+BT /F1 8.6 Tf 44 565.9999999999998 Td (risk direct fund loss.) Tj ET
+BT /F1 8.6 Tf 44 551.7999999999997 Td (RalphGuard-MCP closes this tooling gap with a zero-dependency, offline-first security auditor,) Tj ET
+BT /F1 8.6 Tf 44 540.5999999999997 Td (sUTXO/BlockFlow verifier, GitHub Actions OASIS SARIF 2.1.0 CI suite, and stateless MCP server built) Tj ET
+BT /F1 8.6 Tf 44 529.3999999999996 Td (natively around Alephium's exact protocol invariants.) Tj ET
+0.76 0.24 0.12 rg
+BT /F2 10.2 Tf 44 510.1999999999996 Td (2. Working v1.0.0 Architecture \(Already Built & Reproducible\)) Tj ET
+0.88 0.82 0.80 RG 0.6 w
+44 506.1999999999996 m 568 506.1999999999996 l S
+0.12 0.15 0.20 rg
+BT /F1 8.6 Tf 44 494.1999999999996 Td (RalphGuard-MCP ships bit-exact Dual-Engine verification \(pure Web-Standard ESM Cloudflare Pages) Tj ET
+BT /F1 8.6 Tf 44 482.9999999999996 Td (Workers + pure Python 3.10+ stdlib mirror, 0 third-party runtime dependencies, 0 telemetry\) verified) Tj ET
+BT /F1 8.6 Tf 44 471.7999999999996 Td (across 29 rules on explicitly labeled synthetic calibration fixtures \(not live Alephium mainnet) Tj ET
+BT /F1 8.6 Tf 44 460.5999999999996 Td (transactions\):) Tj ET
+BT /F1 8.4 Tf 50 446.39999999999964 Td (- From-Scratch Alephium Crypto & Group Codec: RFC 7693 BLAKE2b-256 \(64-bit BigInt\), FIPS 180-4) Tj ET
+BT /F1 8.4 Tf 50 435.5999999999996 Td (  SHA-256, Base58, exact djb2 + xorByte % 4 shard routing \(P2PKH, P2MPKH, P2SH, P2C, Danube 0x04) Tj ET
+BT /F1 8.4 Tf 50 424.7999999999996 Td (  groupless\), and 0x00/0x01 Merkle custody trees.) Tj ET
+BT /F1 8.4 Tf 50 412.1999999999996 Td (- sUTXO APS & BlockFlow 4x4 Verifiers \(APS-01..07, DAG-01..06\): Exact BigInt attoALPH \(10^18\) &) Tj ET
+BT /F1 8.4 Tf 50 401.3999999999996 Td (  token conservation, intra-group call checks, 0.1 ALPH deposit / 0.001 ALPH dust & gas floors,) Tj ET
+BT /F1 8.4 Tf 50 390.59999999999957 Td (  approveAssets cap, and 2G-1 = 7 parent DAG invariants.) Tj ET
+BT /F1 8.4 Tf 50 377.99999999999955 Td (- Ralph Static Security Auditor \(RALPH-01..16\) & MCP: Comment-stripped \(0 FP\) detection of APS) Tj ET
+BT /F1 8.4 Tf 50 367.19999999999953 Td (  drains, checkExternalCaller = false, unguarded destroySelf!/migrate!/updateFields, div-before-mul,) Tj ET
+BT /F1 8.4 Tf 50 356.3999999999995 Td (  replay, slippage, u256Max!\(\), and SARIF 2.1.0 export.) Tj ET
+0.76 0.24 0.12 rg
+BT /F2 10.2 Tf 44 338.7999999999995 Td (3. 4-Month Milestone Plan & Budget \($25,000 USD | $12,000 Phase-1 Pilot Option\)) Tj ET
+0.88 0.82 0.80 RG 0.6 w
+44 334.7999999999995 m 568 334.7999999999995 l S
+0.12 0.15 0.20 rg
+BT /F1 8.6 Tf 44 322.7999999999995 Td (Requested grant: $25,000 USD over 16 weeks \($0 upfront; modular $12,000 2-month Phase-1 option) Tj ET
+BT /F1 8.6 Tf 44 311.5999999999995 Td (covering M1 core parser + initial 25-contract corpus validation\). Total breakdown: $19,000) Tj ET
+BT /F1 8.6 Tf 44 300.3999999999995 Td (engineering, $2,800 external security review, $3,200 CI/docs:) Tj ET
+BT /F1 8.4 Tf 50 286.19999999999953 Td (- M1 \(6 wks, $8,000\): Full zero-dependency recursive-descent Ralph AST parser \(RALPH-17..24) Tj ET
+BT /F1 8.4 Tf 50 275.3999999999995 Td (  Danube/chained-tx coverage\), reusable GitHub Actions SARIF 2.1.0 workflow, and 100+ unit/fuzz) Tj ET
+BT /F1 8.4 Tf 50 264.5999999999995 Td (  tests \($6,800 engineering + $1,200 CI/docs\).) Tj ET
+BT /F1 8.4 Tf 50 251.9999999999995 Td (- M2 \(6 wks, $9,000\): Automated Alephium core test-vector parity harness + empirical audit of 60) Tj ET
+BT /F1 8.4 Tf 50 241.19999999999948 Td (  open-source MIT/Apache Ralph contracts with public precision/recall benchmark & upstream security) Tj ET
+BT /F1 8.4 Tf 50 230.39999999999947 Td (  PRs \($6,200 eng + $2,800 external Ralph reviewer\).) Tj ET
+BT /F1 8.4 Tf 50 217.79999999999944 Td (- M3 \(4 wks, $8,000\): Finalize sutxo-proof.json custody spec for wallets/explorers, publish) Tj ET
+BT /F1 8.4 Tf 50 206.99999999999943 Td (  zero-telemetry npm/PyPI CLI packages, and release interactive Ralph & APS security workshop guide) Tj ET
+BT /F1 8.4 Tf 50 196.19999999999942 Td (  \($6,000 eng/packages + $2,000 guides/testnet harness\).) Tj ET
+0.76 0.24 0.12 rg
+BT /F2 10.2 Tf 44 178.5999999999994 Td (4. Quantitative Acceptance Criteria & Sustainability \($0/mo Ops\)) Tj ET
+0.88 0.82 0.80 RG 0.6 w
+44 174.5999999999994 m 568 174.5999999999994 l S
+0.12 0.15 0.20 rg
+BT /F1 8.4 Tf 50 162.5999999999994 Td (- Accuracy & Rigor: >= 95% recall and < 2% false-positive rate on 60 real open-source Ralph) Tj ET
+BT /F1 8.4 Tf 50 151.7999999999994 Td (  contracts; 0-bit drift vs Alephium core BLAKE2b-256, djb2/xorByte group routing, and exact) Tj ET
+BT /F1 8.4 Tf 50 140.99999999999937 Td (  attoALPH conservation vectors.) Tj ET
+BT /F1 8.4 Tf 50 128.39999999999935 Td (- Zero-Cost Maintenance: Zero runtime dependencies and stateless Cloudflare Pages hosting mean $0/mo) Tj ET
+BT /F1 8.4 Tf 50 117.59999999999935 Td (  operational cost, backed by automated nightly parity CI and 12+ months of maintainer) Tj ET
+BT /F1 8.4 Tf 50 106.79999999999936 Td (  security/Danube compatibility support.) Tj ET
+0.84 0.80 0.78 RG 0.6 w
+44 48 m 568 48 l S
+0.35 0.40 0.48 rg
+BT /F1 7.8 Tf 44 34 Td (RalphGuard-MCP v1.0.0  |  Nguyen Quang Huy \(duongynhi000005@gmail.com\)  |  https://ralphguard-mcp.pages.dev  |  Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000036 00000 n 
+0000000085 00000 n 
+0000000142 00000 n 
+0000000278 00000 n 
+0000000375 00000 n 
+0000000477 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7572
+%%EOF

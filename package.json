@@ -1,0 +1,22 @@
+{
+  "name": "ralphguard-mcp",
+  "version": "1.0.0",
+  "description": "Offline-first Alephium Ralph smart-contract static auditor, RFC 7693 BLAKE2b-256 / Base58 / BlockFlow 4x4 shard-group & DAG verifier, sUTXO APS auditor, and stateless MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Quang Huy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duongynhi000006-tech/ralphguard-mcp"
+  },
+  "homepage": "https://ralphguard-mcp.pages.dev",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node tests/test_ralphguard_suite.mjs",
+    "verify": "node bin/ralphguard_cli.mjs --verify-stage",
+    "self-test": "node bin/ralphguard_cli.mjs --self-test"
+  },
+  "dependencies": {}
+}

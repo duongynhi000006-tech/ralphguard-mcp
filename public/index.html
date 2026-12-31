@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RalphGuard-MCP v1.0.0 - Alephium BlockFlow, sUTXO APS &amp; Ralph Security Verifier</title>
+  <style>
+    :root { --bg: #0b1020; --card: #151d33; --fg: #f8fafc; --muted: #94a3b8; --accent: #ff5d51; --cyan: #38bdf8; --ok: #34d399; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
+    header { border-bottom: 1px solid #2a3656; padding-bottom: 24px; margin-bottom: 32px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: #3b1922; color: var(--accent); margin-right: 8px; }
+    .badge.ok { background: #064e3b; color: var(--ok); }
+    .badge.c { background: #0c4a6e; color: var(--cyan); }
+    p.lead { color: var(--muted); font-size: 1.05rem; margin: 12px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin: 24px 0 32px; }
+    .card { background: var(--card); border: 1px solid #2a3656; border-radius: 12px; padding: 20px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--cyan); }
+    .card p { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    a.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; background: var(--accent); color: #ffffff; }
+    a.btn.sec { background: #263354; color: #f8fafc; }
+    code { background: #0a0f1c; padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; color: #7dd3fc; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2a3656; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <span class="badge">Alephium Native</span>
+        <span class="badge ok">MIT Open-Source</span>
+        <span class="badge c">v1.0.0 &middot; 0 Telemetry</span>
+      </div>
+      <h1>RalphGuard-MCP</h1>
+      <p class="lead">Offline-first Alephium security verification suite: RFC 7693 BLAKE2b-256 &amp; Base58 BlockFlow 4x4 shard-group router, sUTXO Asset-Permission-System (APS) conservation verifier, BlockFlow DAG validator, and 16-rule Ralph smart-contract static auditor.</p>
+      <div class="links">
+        <a class="btn" href="/RalphGuard_MCP_Alephium_25k_Proposal.pdf">1-Page Proposal PDF</a>
+        <a class="btn sec" href="/health">Live Health JSON</a>
+        <a class="btn sec" href="https://github.com/duongynhi000006-tech/ralphguard-mcp">GitHub Repository</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. BLAKE2b-256 &amp; BlockFlow 4x4</h2>
+        <p>Pure Web-Standard RFC 7693 BLAKE2b-256, canonical Base58 P2PKH/P2MPKH/P2SH/P2C address codec, exact <code>djb2</code> + XOR-fold shard-group derivation (groups 0..3), and 16-chain BlockFlow DAG checks (<code>DAG-01..06</code>).</p>
+      </div>
+      <div class="card">
+        <h2>2. sUTXO &amp; APS Conservation</h2>
+        <p>Verifies exact <code>BigInt</code> attoALPH (<code>10^18</code>) &amp; fungible token balance conservation, intra-group contract-call invariant, <code>0.1 ALPH</code> minimal contract deposit, and APS approval caps (<code>APS-01..07</code>).</p>
+      </div>
+      <div class="card">
+        <h2>3. Ralph Static Auditor (SARIF 2.1.0)</h2>
+        <p>Comment-stripped static analyzer across 16 Ralph-native rules (<code>RALPH-01..16</code>) catching <code>checkExternalCaller = false</code>, unguarded <code>preapprovedAssets</code>, <code>destroySelf!</code>/<code>migrate!</code>, replay gaps, and zero-slippage swaps.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Stateless MCP Endpoint (JSON-RPC 2.0)</h2>
+      <p>Send <code>POST /mcp</code> with JSON-RPC methods <code>initialize</code>, <code>tools/list</code>, and <code>tools/call</code> for 5 tools: <code>ralphguard_audit_contract</code>, <code>ralphguard_verify_sutxo_aps</code>, <code>ralphguard_verify_blockflow_dag</code>, <code>ralphguard_inspect_address</code>, and <code>ralphguard_list_rules</code>.</p>
+    </section>
+
+    <footer>
+      <p>RalphGuard-MCP v1.0.0 &middot; MIT License &middot; Independent Alephium Infrastructure &amp; Core Tooling Project by Nguyen Quang Huy &middot; Zero external runtime dependencies.</p>
+    </footer>
+  </main>
+</body>
+</html>
